@@ -10,11 +10,11 @@ app.use(express.json())
 app.use("/restaurants", restaurantsRouter)
 app.use("/cuisines", cuisinesRouter)
 
+app.use(errorHandler)
+
 app
 	.listen(PORT, () => {
 			console.log(`Application running on PORT: ${PORT}`)
 	}).on("error", (err) => {
 			throw new Error(err.message)
 	})
-
-app.use(errorHandler)
